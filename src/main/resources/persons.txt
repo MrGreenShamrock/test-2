@@ -1,0 +1,4 @@
+Student;Waldemar;Kowal;01211309876;Gdańsk;Grupa II;5000.0
+Student;Ilona;Cyrankowska;06281498876;Warszawa;Grupa III;5500.0
+Employee;Sylwia;Lewandowska;55042256786;Wrocław;Urolog;9000.0
+Employee;Jacek;Olejnik;60072388766;Zamość;Pediatra;7500.0

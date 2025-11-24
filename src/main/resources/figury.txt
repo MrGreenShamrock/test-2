@@ -1,0 +1,3 @@
+Koło;20
+Kwadrat;10
+Prostokat;10;20
