@@ -14,6 +14,8 @@ public class Flight {
     private final Airplane airplane;
     private final Passenger[] standardPassengers;
     private final Passenger[] premiumPassengers;
+    private final double standardSeatsOccupancy;
+    private final double premiumSeatsOccupancy;
 
     public Flight(Builder builder) {
         this.source = builder.source;
@@ -22,6 +24,8 @@ public class Flight {
         this.airplane = builder.airplane;
         this.standardPassengers = copyPassengers(builder.standardPassengers, builder.standardPassengersCounter);
         this.premiumPassengers = copyPassengers(builder.premiumPassengers, builder.premiumPassengersCounter);
+        this.standardSeatsOccupancy = calculateOccupancy(builder.standardPassengersCounter, builder.airplane.getStandardSeats());
+        this.premiumSeatsOccupancy = calculateOccupancy(builder.premiumPassengersCounter, builder.airplane.getPremiumSeats());
     }
 
     private Passenger[] copyPassengers(Passenger[] passengers, int size) {
@@ -32,28 +36,19 @@ public class Flight {
         return copyOfPassengers;
     }
 
-    public String getSource() {
-        return source;
+    private double calculateOccupancy(int passengersCount, int seatsCount) {
+        return seatsCount > 0 ? 100.0 * passengersCount / seatsCount : 0.0;
     }
 
-    public String getDestination() {
-        return destination;
-    }
-
-    public LocalDateTime getDepartureDateAndTime() {
-        return departureDateAndTime;
-    }
-
-    public Airplane getAirplane() {
-        return airplane;
-    }
-
-    public Passenger[] getStandardPassengers() {
-        return copyPassengers(standardPassengers, standardPassengers.length);
-    }
-
-    public Passenger[] getPremiumPassengers() {
-        return copyPassengers(premiumPassengers, premiumPassengers.length);
+    private double calculateOverweightRatio() {
+        double totalWeight = 0.0;
+        for (Passenger p : premiumPassengers) {
+            totalWeight += p.getWeight();
+        }
+        for (Passenger p : standardPassengers) {
+            totalWeight += p.getWeight();
+        }
+        return airplane.getCapacityInKilos() > 0 ? 100.0 * totalWeight / airplane.getCapacityInKilos() : 0.0;
     }
 
     public static Builder create(String source, String destination, LocalDateTime departureDateAndTime) {
@@ -66,19 +61,6 @@ public class Flight {
 
     @Override
     public String toString() {
-        double premiumSeatsOccupancy = airplane.getPremiumSeats() > 0 ? 100.0 * premiumPassengers.length / airplane.getPremiumSeats() : 0.0;
-        double standardSeatsOccupancy = airplane.getStandardSeats() > 0 ? 100.0 * standardPassengers.length / airplane.getStandardSeats() : 0.0;
-
-        double totalWeight = 0.0;
-        for (Passenger p : premiumPassengers) {
-            totalWeight += p.getWeight();
-        }
-        for (Passenger p : standardPassengers) {
-            totalWeight += p.getWeight();
-        }
-
-        double overweightRatio = airplane.getCapacityInKilos() > 0 ? 100.0 * totalWeight / airplane.getCapacityInKilos() : 0.0;
-
         StringBuilder premiumNames = new StringBuilder();
         for (int i = 0; i < premiumPassengers.length; i++) {
             if (i > 0) {
@@ -104,7 +86,7 @@ public class Flight {
                 .append("\nPREMIUM SEAT PASSENGERS: ").append(premiumNames)
                 .append("\nSTANDARD SEATS OCCUPANCY: ").append(standardSeatsOccupancy).append(" %")
                 .append("\nSTANDARD SEAT PASSENGERS: ").append(standardNames)
-                .append("\nOVERWEIGHT RATION: ").append(overweightRatio).append(" %");
+                .append("\nOVERWEIGHT RATION: ").append(calculateOverweightRatio()).append(" %");
 
         return output.toString();
     }
