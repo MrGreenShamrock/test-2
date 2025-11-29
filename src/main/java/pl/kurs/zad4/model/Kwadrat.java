@@ -6,16 +6,7 @@ public class Kwadrat extends Figura {
 
     private final int a;
 
-    public Kwadrat(int numer, int a) {
-        super(numer);
-        if (a <= 0) {
-            throw new IllegalArgumentException("Bok kwadratu musi być > 0");
-        }
-        this.a = a;
-    }
-
     public Kwadrat(int a) {
-        super(0);
         if (a <= 0) {
             throw new IllegalArgumentException("Bok kwadratu musi być > 0");
         }

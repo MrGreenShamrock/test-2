@@ -7,17 +7,7 @@ public class Prostokat extends Figura {
     private final int a;
     private final int b;
 
-    public Prostokat(int numer, int a, int b) {
-        super(numer);
-        if (a <= 0 || b <= 0) {
-            throw new IllegalArgumentException("Boki prostokąta muszą być > 0");
-        }
-        this.a = a;
-        this.b = b;
-    }
-
     public Prostokat(int a, int b) {
-        super(0);
         if (a <= 0 || b <= 0) {
             throw new IllegalArgumentException("Boki prostokąta muszą być > 0");
         }
@@ -26,11 +16,10 @@ public class Prostokat extends Figura {
     }
 
     public static Prostokat getFromFields(String[] fields) {
-        int a = Integer.valueOf(fields[1]);
-        int b = Integer.valueOf(fields[2]);
+        int a = Integer.parseInt(fields[1]);
+        int b = Integer.parseInt(fields[2]);
         return new Prostokat(a, b);
     }
-
 
     @Override
     public double obliczPole() {

@@ -3,14 +3,13 @@ package pl.kurs.zad4.model;
 public abstract class Figura {
 
     private static int nastepnyNumer = 1;
-    private final int numer;
+    private  int numer = 0;
 
-    protected Figura(int numer) {
-        this.numer = numer;
+    protected Figura() {
     }
 
-    public int getNumer() {
-        return numer;
+    void nadajNumerSekwencyjny() {
+        this.numer = nastepnyNumer++;
     }
 
     public abstract double obliczPole();
@@ -19,25 +18,27 @@ public abstract class Figura {
     protected abstract String opis();
     protected abstract String typFigury();
 
-    public static Figura stworzKolo(int r) {
-        return new Kolo(nadajNumber(), r);
+    public static Kolo stworzKolo(int r) {
+        Kolo kolo = new Kolo(r);
+        kolo.nadajNumerSekwencyjny();
+        return kolo;
     }
 
-    public static Figura stworzKwadrat(int a) {
-        return new Kwadrat(nadajNumber(), a);
+    public static Kwadrat stworzKwadrat(int a) {
+        Kwadrat kwadrat = new Kwadrat(a);
+        kwadrat.nadajNumerSekwencyjny();
+        return kwadrat;
     }
 
-    public static Figura stworzProstokat(int a, int b) {
-        return new Prostokat(nadajNumber(), a, b);
-    }
-
-    private static int nadajNumber() {
-        return nastepnyNumer++;
+    public static Prostokat stworzProstokat(int a, int b) {
+        Prostokat prostokat = new Prostokat(a,b);
+        prostokat.nadajNumerSekwencyjny();
+        return prostokat;
     }
 
     @Override
     public String toString() {
-        String prefix = (numer > 0) ? "Figura nr " + numer + ": " : "Figura nr 0: ";
+        String prefix = (numer > 0) ? "Figura nr " + numer + ": " : "";
         return prefix + opis();
     }
 

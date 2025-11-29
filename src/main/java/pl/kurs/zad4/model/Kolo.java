@@ -6,16 +6,7 @@ public class Kolo extends Figura {
 
     private final int r;
 
-    public Kolo(int numer, int r) {
-        super(numer);
-        if (r <= 0) {
-            throw new IllegalArgumentException("Promień koła musi być > 0");
-        }
-        this.r = r;
-    }
-
     public Kolo(int r) {
-        super(0);
         if (r <= 0) {
             throw new IllegalArgumentException("Promień koła musi być > 0");
         }
@@ -23,7 +14,7 @@ public class Kolo extends Figura {
     }
 
     public static Kolo getFromFields(String[] fields) {
-        int r = Integer.valueOf(fields[1]);
+        int r = Integer.parseInt(fields[1]);
         return new Kolo(r);
     }
 
