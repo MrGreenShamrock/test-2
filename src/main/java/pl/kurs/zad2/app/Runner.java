@@ -22,7 +22,7 @@ public class Runner {
         System.out.println("Pacjent z największą liczbą wizyt: " + patientWithMostVisits.getLastName() + " "
                 + patientWithMostVisits.getFirstName() + ". Liczba wizyt: " + patientWithMostVisits.getVisits().length);
 
-        String yearWithMostVisitsForPatient = MedicalDataAnalyzer.findYearWithMostVisitsForPatient(visitList, visitList.length);
+        int yearWithMostVisitsForPatient = MedicalDataAnalyzer.findYearWithMostVisitsForPatient(visitList, visitList.length);
         System.out.println("Rok z największą liczbą wizyt: " + yearWithMostVisitsForPatient);
 
         Doctor[] top5OldestDoctors = MedicalDataAnalyzer.getTop5OldestDoctors(doctorList, doctorList.length);

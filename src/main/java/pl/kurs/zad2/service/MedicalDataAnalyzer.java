@@ -52,24 +52,23 @@ public class MedicalDataAnalyzer {
         return patientWithMostVisits;
     }
 
-    public static String findYearWithMostVisitsForPatient(Visit[] visits, int visitsCounter) {
+    public static int findYearWithMostVisitsForPatient(Visit[] visits, int visitsCounter) {
         if (visits == null || visitsCounter == 0) {
-            return null;
+            return 0;
         }
-        String yearWithMostVisits = null;
+        int yearWithMostVisits = 0;
         int maxCounter = 0;
-        String[] years = new String[visitsCounter];
+        int[] years = new int[visitsCounter];
         int[] visitCounts = new int[visitsCounter];
         int uniqueCounter = 0;
 
         for (int i = 0; i < visitsCounter; i++) {
             if (visits[i] != null) {
-                String date = visits[i].getVisitDate();
-                String year = visits[i].getYearFromDate(date);
+                int year = visits[i].getYearFromDate();
                 boolean match = false;
 
                 for (int j = 0; j < uniqueCounter; j++) {
-                    if (years[j].equals(year)) {
+                    if (years[j] == year) {
                         visitCounts[j]++;
                         match = true;
                         break;

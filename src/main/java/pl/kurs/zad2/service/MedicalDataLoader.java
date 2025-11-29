@@ -7,6 +7,8 @@ import pl.kurs.zad2.model.Visit;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class MedicalDataLoader {
     static Doctor[] doctors = new Doctor[300];
@@ -94,7 +96,7 @@ public class MedicalDataLoader {
                 BufferedReader bufferedReader = new BufferedReader(new FileReader(filename))
 
         ) {
-            String line;
+            String line = bufferedReader.readLine();
             while ((line = bufferedReader.readLine()) != null && visitCounter < visits.length) {
 
                 String[] parts = line.trim().split("\t");
@@ -103,7 +105,9 @@ public class MedicalDataLoader {
                 }
                 String doctorId = parts[0].trim();
                 String patientId = parts[1].trim();
-                String visitDate = parts[2].trim();
+
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-M-d");
+                LocalDate visitDate = LocalDate.parse(parts[2].trim(), formatter);
 
                 Doctor doctor = findDoctorById(doctorId);
                 Patient patient = findPatientById(patientId);
